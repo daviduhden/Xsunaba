@@ -1,0 +1,6 @@
+---
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/daviduhden/Xsunaba/security/advisories/new
+    about: Use a private report for vulnerabilities and suspected secret exposure.

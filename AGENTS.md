@@ -143,6 +143,11 @@ Load only the skill that matches the task:
 - [perl-openbsd-security](.agents/skills/perl-openbsd-security/SKILL.md) — taint mode, pledge/unveil/doas, privileged Perl changes.
 - [sandbox-regression-and-docs](.agents/skills/sandbox-regression-and-docs/SKILL.md) — tests, static checks, README/man synchronization.
 
+## Security maintenance
+
+Keep the private report link in `.github/SECURITY.md` and the issue chooser
+aligned. Verify private reporting in GitHub before changing either link.
+
 ## GitHub Actions pin maintenance
 
 The only workflow is `.github/workflows/agent-knowledge-validation.yml`.
