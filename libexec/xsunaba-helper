@@ -712,7 +712,7 @@ sub make_session_dir {
 # is reported as 128+signal, matching common command-line conventions.
 sub exit_status {
     my ($status) = @_;
-    return 1                       if $status == -1;
+    return 1 if !defined $status || $status == -1;
     return 128 + ( $status & 127 ) if $status & 127;
     return $status >> 8;
 }
@@ -1146,8 +1146,8 @@ sub run {
         }
         if ( $pid == $xephyr_pid ) {
             _err 'Xephyr exited unexpectedly';
-            $app_status = 1;
-            $aborted    = 1;
+            # No application wait status. A raw 1 would mean SIGHUP.
+            $aborted = 1;
             # It has already been reaped; do not signal a recycled PID
             # during the cleanup below.
             $xephyr_pid = undef;
@@ -1172,7 +1172,7 @@ sub run {
         _remove_tree($session);
     }
     logi 'cleanup complete';
-    return exit_status( defined $app_status ? $app_status : 1 );
+    return exit_status($app_status);
 }
 
 # Create or validate the root-owned runtime directory.  The directory must be

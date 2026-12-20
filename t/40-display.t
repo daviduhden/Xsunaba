@@ -70,6 +70,8 @@ for ( 1 .. 5 ) {
 is( Xsunaba::Helper::exit_status(0),        0,   'exit 0' );
 is( Xsunaba::Helper::exit_status( 5 << 8 ), 5,   'exit 5' );
 is( Xsunaba::Helper::exit_status(0x0009),   137, 'killed by signal 9' );
+is( Xsunaba::Helper::exit_status(undef), 1, 'Xephyr lost before app exit' );
+is( Xsunaba::Helper::exit_status(1), 129, 'application received SIGHUP' );
 is( Xsunaba::Helper::exit_status(-1),       1,   'unknown status' );
 
 done_testing;

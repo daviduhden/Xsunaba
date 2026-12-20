@@ -68,7 +68,10 @@ frontend (login UID, unpledged)
 6. Verify PID handling: `_child_alive` (or an equivalent) must run before
    signaling; PIDs must be cleared or made undef after `waitpid` reaps
    them. Never send `TERM`/`KILL` to a PID that may have been recycled.
-7. Verify cleanup: `$fatal` kills only live children, unlinks the socket
+7. Keep the application wait status undefined when Xephyr exits first.
+   Only pass raw child wait statuses to exit_status. A raw 1 is SIGHUP,
+   whereas a missing status denotes a helper error.
+   Verify cleanup: `$fatal` kills only live children, unlinks the socket
    only when owned by the Xephyr UID, and removes session state; normal
    exit stops the app/Xephyr and propagates the application status.
 8. If you change behavior, update `README.md` and `man/Xsunaba.1` and add
